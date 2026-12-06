@@ -1,0 +1,117 @@
+/* Sits above the console (z-index 50) and never takes input, so the console
+   stays usable while the gag plays. Resting states are the centred, readable
+   ones, so reduced-motion users get the bird and then the verdict, no flight. */
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgb(0 0 0 / 0.6);
+  animation: dim 200ms ease-out;
+}
+
+.layer[data-phase='verdict'] {
+  animation: leave 300ms ease-in 2300ms forwards;
+}
+
+@keyframes dim {
+  from {
+    background: transparent;
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+.swoop {
+  animation: swoop 900ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes swoop {
+  from {
+    transform: translate(-90vw, -30vh) rotate(-24deg) scale(0.4);
+  }
+}
+
+.bob {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  animation: bob 520ms ease-in-out 900ms infinite alternate;
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(-6%);
+  }
+}
+
+.nameplate {
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-console);
+  font-size: var(--step-1);
+  color: var(--tracer);
+  background: rgb(0 0 0 / 0.55);
+  border: 1px solid var(--bevel-lo);
+}
+
+.bird {
+  display: block;
+  width: min(72vw, 22rem);
+  height: auto;
+}
+
+/* Two-frame flap: each wing pose is visible for half the cycle. */
+.wingUp {
+  animation: flap-up 260ms steps(1) infinite;
+}
+
+.wingDown {
+  opacity: 0;
+  animation: flap-down 260ms steps(1) infinite;
+}
+
+@keyframes flap-up {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes flap-down {
+  50% {
+    opacity: 1;
+  }
+}
+
+.verdict {
+  margin: 0;
+  max-width: 92vw;
+  padding: var(--space-4) var(--space-8);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 9vw, 5.5rem);
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--sandbag);
+  background: var(--pepperoni);
+  border: 2px solid;
+  border-color: var(--pepperoni-hot) var(--bevel-lo) var(--bevel-lo) var(--pepperoni-hot);
+  box-shadow: 0 0.4rem 0 rgb(0 0 0 / 0.5);
+  transform: rotate(-4deg);
+  animation: stamp 380ms cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-14deg) scale(3);
+  }
+}

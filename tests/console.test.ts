@@ -70,6 +70,14 @@ describe('runCommand', () => {
     expect(runCommand('clear', offline).action).toEqual({ type: 'clear' });
   });
 
+  it('falco plays the falco gag and ends on the verdict', () => {
+    const result = runCommand('falco', offline);
+    expect(result.action?.type).toBe('effect');
+    if (result.action?.type !== 'effect') return;
+    expect(result.action.effect).toBe('falco');
+    expect(result.action.after.map((l) => l.text).join('\n')).toContain('kirby is better');
+  });
+
   it('empty input does nothing', () => {
     expect(runCommand('   ', offline)).toEqual({ lines: [] });
   });
@@ -79,6 +87,7 @@ describe('complete', () => {
   it('completes command prefixes', () => {
     expect(complete('con')).toEqual(['connect']);
     expect(complete('c')).toEqual(['clear', 'clips', 'connect']);
+    expect(complete('fal')).toEqual(['falco']);
   });
 
   it('completes clip game arguments', () => {

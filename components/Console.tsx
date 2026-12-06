@@ -1,9 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import dynamic from 'next/dynamic';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { complete, runCommand, type ConsoleLine } from '@/lib/console';
 import type { ChannelStatus } from '@/lib/twitch';
 import styles from './Console.module.css';
+
+const FalcoGag = dynamic(() => import('./FalcoGag'), { ssr: false });
 
 const GREETING: ConsoleLine[] = [
   { text: 'Very Good Pizza console' },
@@ -15,6 +18,10 @@ export default function Console({ status, onClose }: { status: ChannelStatus; on
   const [value, setValue] = useState('');
   const [history, setHistory] = useState<string[]>([]);
   const [cursor, setCursor] = useState<number | null>(null);
+  // Run number of the gag currently playing; it changes on every invocation so re-running restarts it.
+  const [gag, setGag] = useState<number | null>(null);
+  const gagRuns = useRef(0);
+  const gagAfter = useRef<ConsoleLine[]>([]);
   const input = useRef<HTMLInputElement>(null);
   const log = useRef<HTMLDivElement>(null);
 
@@ -25,6 +32,11 @@ export default function Console({ status, onClose }: { status: ChannelStatus; on
   useEffect(() => {
     log.current?.scrollTo({ top: log.current.scrollHeight });
   }, [lines]);
+
+  const endGag = useCallback(() => {
+    setGag(null);
+    setLines((prev) => [...prev, ...gagAfter.current]);
+  }, []);
 
   const submit = () => {
     const command = value.trim();
@@ -37,6 +49,11 @@ export default function Console({ status, onClose }: { status: ChannelStatus; on
     if (result.action?.type === 'close') return onClose();
     setLines((prev) => [...prev, { text: `] ${command}`, tone: 'dim' }, ...result.lines]);
     if (result.action?.type === 'open') window.open(result.action.url, '_blank', 'noopener,noreferrer');
+    if (result.action?.type === 'effect') {
+      gagAfter.current = result.action.after;
+      gagRuns.current += 1;
+      setGag(gagRuns.current);
+    }
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -114,6 +131,7 @@ export default function Console({ status, onClose }: { status: ChannelStatus; on
         </form>
       </div>
       <button type="button" className={styles.scrim} onClick={onClose} aria-label="Close console" tabIndex={-1} />
+      {gag !== null && <FalcoGag key={gag} onDone={endGag} />}
     </div>
   );
 }

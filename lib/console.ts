@@ -9,7 +9,12 @@ export interface ConsoleLine {
   href?: string;
 }
 
-export type ConsoleAction = { type: 'open'; url: string } | { type: 'clear' } | { type: 'close' };
+export type ConsoleAction =
+  | { type: 'open'; url: string }
+  | { type: 'clear' }
+  | { type: 'close' }
+  /** Play a full-screen gag, then print `after` once it finishes. */
+  | { type: 'effect'; effect: 'falco'; after: ConsoleLine[] };
 
 export interface ConsoleResult {
   lines: ConsoleLine[];
@@ -104,6 +109,13 @@ const COMMANDS: Record<string, { help: string; run: (args: string[], ctx: Consol
   sv_cheats: {
     help: 'nice try',
     run: () => ({ lines: [{ text: 'sv_cheats is locked on this server. Shak plays clean.', tone: 'error' }] }),
+  },
+  falco: {
+    help: 'pick your main',
+    run: () => ({
+      lines: [{ text: 'falco connected' }],
+      action: { type: 'effect', effect: 'falco', after: [{ text: 'falco was kicked (reason: kirby is better)', tone: 'accent' }] },
+    }),
   },
   clear: { help: 'clear the console', run: () => ({ lines: [], action: { type: 'clear' } }) },
   quit: { help: 'close the console', run: () => ({ lines: [], action: { type: 'close' } }) },

@@ -45,6 +45,20 @@ test('console opens with ~, runs help, and returns focus on Escape', async ({ pa
   await expect(page.getByRole('button', { name: /console/i })).toBeFocused();
 });
 
+test('falco shows the bird, then the verdict, then cleans up', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Backquote');
+  const dialog = page.getByRole('dialog', { name: 'Console' });
+  await page.getByLabel('Console command').fill('falco');
+  await page.keyboard.press('Enter');
+  const gag = page.getByTestId('falco-gag');
+  await expect(gag.locator('svg')).toBeVisible();
+  await expect(gag).toHaveText('kirby is better', { timeout: 5000 });
+  await expect(gag).toBeHidden({ timeout: 5000 });
+  await expect(dialog).toContainText('kirby is better');
+  await expect(page.getByLabel('Console command')).toBeFocused();
+});
+
 test('games list shows every genre, and a game without clips points to Twitch', async ({ page }) => {
   await page.goto('/');
   const games = page.getByRole('region', { name: 'What I play' });
