@@ -1,0 +1,86 @@
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--step--1);
+  color: var(--sandbag-dim);
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--sandbag);
+  text-underline-offset: 3px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 1.6rem + 3vw, 4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--sandbag);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: var(--space-3) var(--space-4);
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  background: var(--pepperoni);
+  border: 1px solid;
+  border-color: #ff8a6e #5c150c #5c150c #ff8a6e;
+}
+
+.primary:hover {
+  background: #b02a18;
+}
+
+.more {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--space-2);
+  max-width: 52rem;
+}
+
+.moreLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  text-decoration: none;
+  color: var(--sandbag);
+  background: rgb(0 0 0 / 0.35);
+  border: 1px solid transparent;
+}
+
+.moreLink:hover {
+  border-color: rgb(221 212 177 / 0.25);
+}
+
+.moreName {
+  font-weight: 700;
+}
+
+.moreCount {
+  flex: none;
+  font-family: var(--font-console);
+  font-size: var(--step--1);
+  color: var(--tracer);
+}

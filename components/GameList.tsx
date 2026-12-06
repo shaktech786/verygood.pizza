@@ -1,6 +1,8 @@
 import type { Clip } from '@/content/clips';
 import { GAMES, LIBRARY } from '@/content/games';
+import Link from 'next/link';
 import { LINKS } from '@/content/links';
+import { gamePath } from '@/lib/seo';
 import styles from './GameList.module.css';
 
 export function GameList({ clips }: { clips: readonly Clip[] }) {
@@ -25,7 +27,13 @@ export function GameList({ clips }: { clips: readonly Clip[] }) {
               return (
                 <tr key={id}>
                   <th scope="row">
-                    <span className={styles.name}>{game.name}</span>
+                    {count > 0 ? (
+                      <Link href={gamePath(id)} className={styles.name}>
+                        {game.name}
+                      </Link>
+                    ) : (
+                      <span className={styles.name}>{game.name}</span>
+                    )}
                     {game.note && <span className={styles.note}>{game.note}</span>}
                   </th>
                   <td className={styles.genre}>{game.genre}</td>

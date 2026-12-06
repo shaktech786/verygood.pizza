@@ -24,6 +24,14 @@ Most visitors have never played Counter-Strike 1.6, so every themed element also
 
 `e2e/usability.spec.ts` guards these.
 
+### Search and sharing
+
+- `lib/seo.ts` is the one place that knows the site's URLs: sitemap entries, per-game pages and the JSON-LD (`WebSite`, `Person`, and a `VideoObject` list of clips). `app/sitemap.ts`, `app/robots.ts` and `app/manifest.ts` are generated from it; `lastmod` is the newest clip's date, so adding a clip updates the sitemap.
+- Every game with at least one clip gets a page at `/games/<id>` (`app/games/[game]/page.tsx`) with its own title, description and canonical URL. Adding clips for a new game adds its page and sitemap entry automatically.
+- The share card is `app/opengraph-image.tsx` (`lib/og.tsx`), rendered at build time.
+- `public/llms.txt` describes the site for AI search; update its game list when a game gets its first clip.
+- Search console ownership: set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` (via `envx`), then redeploy.
+
 ### Adding a console command
 
 Commands live in `lib/console/commands/*.ts`, one object per command: `help`, `group`, optional `usage`, `aliases`, `args` (for completion) and a pure `run(args, ctx, raw)` that returns lines and at most one action. Page effects (opening a link, playing a clip, a screen effect) are actions that `components/Console.tsx` performs, so every command stays unit-testable. Give a line a `run` to make it tappable. `tests/console.test.ts` runs every command and pins the total, so update the count there when adding one.

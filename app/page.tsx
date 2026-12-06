@@ -1,6 +1,8 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Footer } from '@/components/Footer';
 import { GameList } from '@/components/GameList';
+import { JsonLd } from '@/components/JsonLd';
 import { Killfeed } from '@/components/Killfeed';
 import { OpenConsoleButton } from '@/components/OpenConsoleButton';
 import { Prelive } from '@/components/Prelive';
@@ -9,10 +11,14 @@ import { TopBar } from '@/components/TopBar';
 import { ABOUT } from '@/content/about';
 import { CLIPS } from '@/content/clips';
 import { LINKS } from '@/content/links';
+import { homeJsonLd } from '@/lib/seo';
 import { getChannelStatus } from '@/lib/twitch';
 import styles from './page.module.css';
 
 export const revalidate = 60;
+
+// Set here, not in the layout: a layout canonical would be inherited by every other route.
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default async function Home() {
   const status = await getChannelStatus({
@@ -85,6 +91,7 @@ export default async function Home() {
         </section>
       </main>
       <Footer />
+      <JsonLd data={homeJsonLd()} />
     </>
   );
 }

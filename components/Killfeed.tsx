@@ -14,7 +14,8 @@ const thumbnail = (id: string, size: 'mq' | 'hq') => `https://i.ytimg.com/vi/${i
 
 type Filter = GameId | 'all';
 
-export function Killfeed({ clips }: { clips: readonly Clip[] }) {
+/** `showFilters` is off on a game's own page, where every clip is already that game. */
+export function Killfeed({ clips, showFilters = true }: { clips: readonly Clip[]; showFilters?: boolean }) {
   const [game, setGame] = useState<Filter>('all');
   // The first clip starts open as a poster, so the feed reads as video before anyone taps anything.
   const [open, setOpen] = useState<string | null>(clips[0]?.id ?? null);
@@ -71,6 +72,7 @@ export function Killfeed({ clips }: { clips: readonly Clip[] }) {
 
   return (
     <div ref={root} className={styles.root}>
+      {showFilters && (
       <div className={styles.filters} role="group" aria-label="Filter clips by game">
         <button type="button" className={styles.filter} aria-pressed={game === 'all'} onClick={() => pick('all')}>
           All
@@ -81,6 +83,7 @@ export function Killfeed({ clips }: { clips: readonly Clip[] }) {
           </button>
         ))}
       </div>
+      )}
 
       <ol className={styles.feed}>
         {shown.map((clip) => {

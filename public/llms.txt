@@ -1,0 +1,27 @@
+# Very Good Pizza
+
+> Very Good Pizza (verygoodpizza) is the gaming stream of Shak, a Twitch streamer. He plays Counter-Strike 1.6 (since 2007), Minecraft, PEAK, Slay the Spire 2, Golf With Your Friends, ARC Raiders, Palworld and retro games, usually late at night and often with friends in the call. This site shows whether he is live and plays his own clips.
+
+## Where to watch
+
+- [Twitch: live streams](https://www.twitch.tv/verygoodpizza)
+- [YouTube: clips and videos](https://www.youtube.com/@verygoodpizzaofficial)
+- [TikTok: short clips](https://www.tiktok.com/@verygood.pizza)
+- [Discord](https://verygood.pizza/discord)
+
+## Clips by game
+
+- [Counter-Strike 1.6](https://verygood.pizza/games/cs)
+- [Minecraft](https://verygood.pizza/games/minecraft)
+- [PEAK](https://verygood.pizza/games/peak)
+- [Slay the Spire 2](https://verygood.pizza/games/spire)
+- [Golf With Your Friends](https://verygood.pizza/games/golf)
+- [ARC Raiders](https://verygood.pizza/games/arc)
+- [Palworld](https://verygood.pizza/games/palworld)
+- [Smash Bros.](https://verygood.pizza/games/smash)
+- [Yakuza](https://verygood.pizza/games/yakuza)
+
+## Also by Shak
+
+- [Prelive](https://prelive.ai): streaming tools for creators
+- [shakbbx.com](https://shakbbx.com): Shak's music as a beatboxer, vocalist and producer

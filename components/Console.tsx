@@ -33,7 +33,9 @@ const SLICES = Array.from({ length: 14 }, (_, i) => ({ left: (i * 37 + 5) % 100,
 
 /** Follow a hash even when it is already the current one, so a clip can be replayed. */
 function navigate(hash: string) {
-  if (window.location.hash === hash) window.dispatchEvent(new HashChangeEvent('hashchange'));
+  // Sections and the full killfeed live on the home page; from a game's page, go there.
+  if (window.location.pathname !== '/') window.location.assign(`/${hash}`);
+  else if (window.location.hash === hash) window.dispatchEvent(new HashChangeEvent('hashchange'));
   else window.location.hash = hash;
 }
 
@@ -159,6 +161,7 @@ export default function Console({ status, open, onClose }: Props) {
         onClose(false);
         requestAnimationFrame(() => {
           if (section === 'top') window.scrollTo({ top: 0 });
+          else if (window.location.pathname !== '/') window.location.assign(`/#${section}`);
           else document.getElementById(section)?.scrollIntoView({ block: 'start' });
         });
         break;
