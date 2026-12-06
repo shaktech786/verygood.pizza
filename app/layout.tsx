@@ -17,11 +17,6 @@ export const metadata: Metadata = {
   creator: 'Shak',
   keywords: ['Very Good Pizza', 'verygoodpizza', 'Shak', 'Twitch streamer', 'Counter-Strike 1.6', 'Minecraft', 'PEAK', 'Slay the Spire 2', 'gaming clips'],
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-video-preview': -1, 'max-snippet': -1 } },
-  // Set GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION to claim the site in each search console.
-  verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION,
-    other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : undefined,
-  },
   icons: {
     icon: [
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },

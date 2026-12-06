@@ -30,7 +30,7 @@ Most visitors have never played Counter-Strike 1.6, so every themed element also
 - Every game with at least one clip gets a page at `/games/<id>` (`app/games/[game]/page.tsx`) with its own title, description and canonical URL. Adding clips for a new game adds its page and sitemap entry automatically.
 - The share card is `app/opengraph-image.tsx` (`lib/og.tsx`), rendered at build time.
 - `public/llms.txt` describes the site for AI search; update its game list when a game gets its first clip.
-- Search console ownership: set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` (via `envx`), then redeploy.
+- Search console ownership is proven by two files that must stay: `public/googleb3d0dbb979e52eff.html` (Google Search Console) and `public/BingSiteAuth.xml` (Bing Webmaster Tools). The sitemap is submitted in both.
 
 ### Adding a console command
 
