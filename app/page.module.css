@@ -51,22 +51,36 @@
   color: var(--sandbag-dim);
 }
 
-.youtube {
+.youtube,
+.openConsole {
   justify-self: start;
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
   padding: var(--space-3) var(--space-4);
+  font: inherit;
   font-weight: 700;
   text-decoration: none;
   color: var(--sandbag);
   background: var(--fatigue);
   border: 1px solid;
   border-color: var(--bevel-hi) var(--bevel-lo) var(--bevel-lo) var(--bevel-hi);
+  cursor: pointer;
 }
 
-.youtube:hover {
+.youtube:hover,
+.openConsole:hover {
   background: var(--fatigue-deep);
+}
+
+.openConsole {
+  font-family: var(--font-console);
+  color: var(--tracer);
+  background: var(--bunker);
+}
+
+.openConsole:hover {
+  background: #000;
 }
 
 .motd {

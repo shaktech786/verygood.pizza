@@ -139,6 +139,80 @@ img {
   border-color: var(--bevel-lo) var(--bevel-hi) var(--bevel-hi) var(--bevel-lo);
 }
 
+/* Console themes (`theme <name>`): each one only re-points the colour tokens. */
+html[data-theme='ct'] {
+  --bunker: #141a21;
+  --bunker-raised: #1b232c;
+  --fatigue: #3a4757;
+  --fatigue-deep: #2d3845;
+  --bevel-hi: #8494a6;
+  --bevel-lo: #0b0f13;
+  --tracer: #9cc3f5;
+}
+
+html[data-theme='t'] {
+  --bunker: #211912;
+  --bunker-raised: #2a2018;
+  --fatigue: #594734;
+  --fatigue-deep: #453627;
+  --bevel-hi: #a48d70;
+  --bevel-lo: #120d08;
+}
+
+html[data-theme='kirby'] {
+  --bunker: #26121d;
+  --bunker-raised: #301825;
+  --fatigue: #63304a;
+  --fatigue-deep: #4c2439;
+  --bevel-hi: #c98aaa;
+  --bevel-lo: #14090f;
+  --tracer: #ffb3d1;
+  --sandbag: #f6e3ea;
+  --sandbag-dim: #d6b9c5;
+}
+
+html[data-theme='amber'] {
+  --bunker: #0f0b02;
+  --bunker-raised: #171104;
+  --fatigue: #33250a;
+  --fatigue-deep: #241a06;
+  --bevel-hi: #8a6a1a;
+  --bevel-lo: #050400;
+  --sandbag: #f0b429;
+  --sandbag-dim: #c2922a;
+}
+
+/* Console toggles. `nightvision` tints with a fixed layer, because a filter on
+   <body> would re-anchor every fixed element, the console included. */
+html[data-nightvision]::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: repeating-linear-gradient(#2bff6a 0 2px, #1fd456 2px 4px);
+  mix-blend-mode: multiply;
+}
+
+html[data-crosshair],
+html[data-crosshair] * {
+  cursor: crosshair !important;
+}
+
+html[data-lefty] [data-mascot] {
+  scale: -1 1;
+}
+
+html[data-lowgrav] [data-mascot] {
+  animation: lowgrav 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes lowgrav {
+  to {
+    translate: 0 -2.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

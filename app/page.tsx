@@ -2,9 +2,11 @@ import Image from 'next/image';
 import { Footer } from '@/components/Footer';
 import { GameList } from '@/components/GameList';
 import { Killfeed } from '@/components/Killfeed';
+import { OpenConsoleButton } from '@/components/OpenConsoleButton';
 import { Prelive } from '@/components/Prelive';
 import { ServerBrowser } from '@/components/ServerBrowser';
 import { TopBar } from '@/components/TopBar';
+import { ABOUT } from '@/content/about';
 import { CLIPS } from '@/content/clips';
 import { LINKS } from '@/content/links';
 import { getChannelStatus } from '@/lib/twitch';
@@ -41,6 +43,7 @@ export default async function Home() {
             width={571}
             height={550}
             className={styles.mascot}
+            data-mascot
             priority
           />
         </section>
@@ -49,10 +52,10 @@ export default async function Home() {
           <GameList clips={CLIPS} />
         </div>
 
-        <section className={`wrap ${styles.section}`} aria-labelledby="killfeed-title">
+        <section id="clips" className={`wrap ${styles.section}`} aria-labelledby="killfeed-title">
           <div className={styles.sectionHead}>
-            <h2 id="killfeed-title">Killfeed</h2>
-            <p>My own clips from stream. Tap one to play it right here.</p>
+            <h2 id="killfeed-title">Clips</h2>
+            <p>This is the killfeed. Every line is one of my clips from stream: tap it and the video plays right here.</p>
           </div>
           <Killfeed clips={CLIPS} />
           <a className={styles.youtube} href={LINKS.youtubeSubscribe} target="_blank" rel="noopener noreferrer">
@@ -64,20 +67,19 @@ export default async function Home() {
           <Prelive />
         </div>
 
-        <section className={`wrap ${styles.section}`} aria-labelledby="motd-title">
+        <section id="about" className={`wrap ${styles.section}`} aria-labelledby="motd-title">
           <div className={`panel ${styles.motd}`}>
             <h2 id="motd-title" className={styles.motdTitle}>
-              Message of the day
+              About Shak: message of the day
             </h2>
             <div className={`sunken ${styles.motdBody}`}>
+              {ABOUT.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
               <p>
-                I’m Shak. I play a bit of everything: Minecraft, PEAK, Slay the Spire 2, retro games, and GTA VI once it’s on PC. Counter-Strike 1.6 is still my best game; I’ve
-                played it since 2007. The best nights are the ones with friends in the call: PEAK climbs that fall apart, golf rounds we never finish.
+                This site also has a game console with over a hundred commands. Open it and tap <code>menu</code>, or type <code>connect</code> to join the stream the old way.
               </p>
-              <p>
-                I stream on Twitch, usually late, and the best moments end up on YouTube. Come say hi in chat. Type{' '}
-                <code>connect</code> in the console if you want to do it the old way.
-              </p>
+              <OpenConsoleButton className={styles.openConsole}>Open the console</OpenConsoleButton>
             </div>
           </div>
         </section>

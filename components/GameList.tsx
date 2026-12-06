@@ -5,7 +5,7 @@ import styles from './GameList.module.css';
 
 export function GameList({ clips }: { clips: readonly Clip[] }) {
   return (
-    <section className={`panel ${styles.window}`} aria-labelledby="games-title">
+    <section id="games" className={`panel ${styles.window}`} aria-labelledby="games-title">
       <h2 id="games-title" className={styles.windowTitle}>
         What I play
       </h2>

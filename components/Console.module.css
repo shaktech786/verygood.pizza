@@ -6,10 +6,12 @@
   grid-template-rows: auto 1fr;
 }
 
+/* Rows: title bar, log, then the suggestion chips (when there are any) and the prompt. */
 .console {
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  height: min(60dvh, 32rem);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-auto-rows: auto;
+  height: min(70dvh, 36rem);
   padding-top: env(safe-area-inset-top, 0px);
   background: var(--bunker-raised);
   border-bottom: 1px solid var(--bevel-hi);
@@ -21,6 +23,22 @@
 @keyframes drop {
   from {
     transform: translateY(-100%);
+  }
+}
+
+.overlay[data-fx='shake'] .console {
+  animation: shake 600ms linear;
+}
+
+@keyframes shake {
+  10%,
+  50%,
+  90% {
+    transform: translate(-6px, 3px);
+  }
+  30%,
+  70% {
+    transform: translate(6px, -3px);
   }
 }
 
@@ -72,9 +90,63 @@
   color: #ff8a6e;
 }
 
-.line a {
+.line a,
+.run {
   color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(240 180 41 / 0.45);
   text-underline-offset: 3px;
+}
+
+/* A line you can tap to run. Tall enough to hit with a thumb on a phone. */
+.run {
+  display: block;
+  width: 100%;
+  padding: var(--space-1) 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.line a:hover,
+.run:hover {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+
+@media (pointer: coarse) {
+  .run {
+    padding-block: var(--space-2);
+  }
+}
+
+.chips {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding: var(--space-2) var(--gutter);
+  border-top: 1px solid var(--bevel-lo);
+  scrollbar-width: none;
+}
+
+.chip {
+  flex: none;
+  min-height: var(--tap);
+  padding: var(--space-1) var(--space-3);
+  font: inherit;
+  color: var(--tracer);
+  background: var(--fatigue-deep);
+  border: 1px solid;
+  border-color: var(--bevel-hi) var(--bevel-lo) var(--bevel-lo) var(--bevel-hi);
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--fatigue);
 }
 
 .prompt {
@@ -97,6 +169,11 @@
   caret-color: var(--tracer);
 }
 
+.input::placeholder {
+  color: var(--sandbag-dim);
+  opacity: 0.7;
+}
+
 .input:focus-visible {
   outline: none;
 }
@@ -114,4 +191,91 @@
   background: var(--fatigue);
   border: 1px solid;
   border-color: var(--bevel-hi) var(--bevel-lo) var(--bevel-lo) var(--bevel-hi);
+}
+
+/* Screen effects sit above the console and never take input. Each one rests
+   invisible, so reduced-motion users (animations cut to nothing) see no flash. */
+.fx {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.fx[data-fx='flash'] {
+  background: #fff;
+  animation: flash 2600ms ease-out;
+}
+
+@keyframes flash {
+  0%,
+  35% {
+    opacity: 1;
+  }
+}
+
+.fx[data-fx='smoke'] {
+  background:
+    radial-gradient(circle at 30% 60%, rgb(190 190 185 / 0.98), transparent 60%),
+    radial-gradient(circle at 70% 40%, rgb(170 170 165 / 0.98), transparent 60%), rgb(150 150 145 / 0.9);
+  animation: smoke 5200ms ease-in-out;
+}
+
+@keyframes smoke {
+  20%,
+  70% {
+    opacity: 1;
+  }
+}
+
+.fx[data-fx='shake'] {
+  background: radial-gradient(circle, #ffd27a, #ff5a3c 55%, transparent 80%);
+  animation: blast 700ms ease-out;
+}
+
+@keyframes blast {
+  0% {
+    opacity: 0.9;
+  }
+}
+
+.fx[data-fx='pizza'] {
+  opacity: 1;
+}
+
+/* One slice: a wedge of cheese with a crust edge and three pepperoni. */
+.slice {
+  position: absolute;
+  top: -4em;
+  width: 1em;
+  height: 1.25em;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background:
+    radial-gradient(circle at 35% 30%, var(--pepperoni) 0.11em, transparent 0.12em),
+    radial-gradient(circle at 65% 38%, var(--pepperoni) 0.1em, transparent 0.11em),
+    radial-gradient(circle at 50% 62%, var(--pepperoni) 0.09em, transparent 0.1em),
+    linear-gradient(#b9772f 0 0.14em, var(--tracer) 0.14em);
+  animation: fall 2600ms linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(calc(100dvh + 8em)) rotate(300deg);
+  }
+}
+
+.netgraph {
+  position: fixed;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 40;
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font-console);
+  font-size: var(--step--1);
+  color: var(--tracer);
+  background: rgb(0 0 0 / 0.6);
+  pointer-events: none;
 }

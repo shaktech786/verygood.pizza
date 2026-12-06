@@ -8,6 +8,9 @@ export const LINKS = {
   prelive: 'https://prelive.ai',
   preliveDeck: 'https://prelive.ai/download/deck',
   shakbbx: 'https://shakbbx.com',
+  tedTalk: 'https://www.ted.com/talks/shakeel_bhamani_language_arts_beatbox_101',
+  melon: 'https://verygoodmelon.fun',
+  site: 'https://verygood.pizza',
 } as const;
 
 export const CS_SINCE = 2007;

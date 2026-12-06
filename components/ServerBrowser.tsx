@@ -13,10 +13,10 @@ export function ServerBrowser({ status, now }: { status: ChannelStatus; now: Dat
   const live = status.state === 'live';
 
   return (
-    <section className={`panel ${styles.browser}`} aria-labelledby="servers-title">
+    <section id="live" className={`panel ${styles.browser}`} aria-labelledby="servers-title">
       <div className={styles.titlebar}>
         <h2 id="servers-title" className={styles.windowTitle}>
-          Servers
+          Live stream
         </h2>
         <span className={styles.state} data-state={status.state}>
           <span className={styles.dot} aria-hidden="true" />
@@ -56,6 +56,9 @@ export function ServerBrowser({ status, now }: { status: ChannelStatus; now: Dat
             Watch the last stream
           </a>
         )}
+        <a className={styles.secondary} href="#clips">
+          Watch clips right here
+        </a>
       </div>
     </section>
   );

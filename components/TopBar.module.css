@@ -3,11 +3,59 @@
   background: var(--bunker-raised);
 }
 
+/* Phones: mark and console on the first row, section links across the second. */
 .inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  min-height: 3.25rem;
+}
+
+.nav {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border-top: 1px solid var(--bevel-lo);
+  margin-inline: calc(var(--gutter) * -1);
+}
+
+.navLink {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  min-height: 3.25rem;
+  justify-content: center;
+  min-height: var(--tap);
+  font-size: var(--step--1);
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--sandbag);
+}
+
+.navLink:hover {
+  color: var(--tracer);
+  background: rgb(0 0 0 / 0.2);
+}
+
+@media (min-width: 48rem) {
+  .inner {
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-6);
+  }
+
+  .nav {
+    grid-column: auto;
+    grid-row: auto;
+    grid-auto-columns: max-content;
+    justify-content: start;
+    gap: var(--space-2);
+    border-top: 0;
+    margin-inline: 0;
+  }
+
+  .navLink {
+    padding-inline: var(--space-3);
+  }
 }
 
 .mark {

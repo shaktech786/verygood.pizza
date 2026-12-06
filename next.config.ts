@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Clip thumbnails are served straight from YouTube (`unoptimized`), so no image optimizer is billed.
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: 'i.ytimg.com', pathname: '/vi/**' }],
+  },
   async redirects() {
     return [
       {

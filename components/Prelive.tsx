@@ -3,7 +3,7 @@ import styles from './Prelive.module.css';
 
 export function Prelive() {
   return (
-    <section className={`panel ${styles.window}`} aria-labelledby="prelive-title">
+    <section id="prelive" className={`panel ${styles.window}`} aria-labelledby="prelive-title">
       <div className={styles.titlebar}>
         <h2 id="prelive-title" className={styles.windowTitle}>
           Prelive

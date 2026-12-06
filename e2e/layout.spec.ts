@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const WIDTHS = [360, 390, 768, 1024, 1440];
 
@@ -32,23 +32,30 @@ for (const width of [390, 1440]) {
   });
 }
 
+/** Press ~ until the console is up: the key does nothing until the page has hydrated. */
+async function openWithTilde(page: Page) {
+  const dialog = page.getByRole('dialog', { name: 'Console' });
+  await expect(async () => {
+    if (!(await dialog.isVisible())) await page.keyboard.press('Backquote');
+    await expect(dialog).toBeVisible({ timeout: 2000 });
+  }).toPass();
+  return dialog;
+}
+
 test('console opens with ~, runs help, and returns focus on Escape', async ({ page }) => {
   await page.goto('/');
-  await page.keyboard.press('Backquote');
-  const dialog = page.getByRole('dialog', { name: 'Console' });
-  await expect(dialog).toBeVisible();
-  await page.getByLabel('Console command').fill('help');
+  const dialog = await openWithTilde(page);
+  await page.getByLabel('Console command').fill('help all');
   await page.keyboard.press('Enter');
   await expect(dialog).toContainText('connect');
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
-  await expect(page.getByRole('button', { name: /console/i })).toBeFocused();
+  await expect(page.getByRole('button', { name: /^console/i })).toBeFocused();
 });
 
 test('falco shows the bird, then the verdict, then cleans up', async ({ page }) => {
   await page.goto('/');
-  await page.keyboard.press('Backquote');
-  const dialog = page.getByRole('dialog', { name: 'Console' });
+  const dialog = await openWithTilde(page);
   await page.getByLabel('Console command').fill('falco');
   await page.keyboard.press('Enter');
   const gag = page.getByTestId('falco-gag');
@@ -87,7 +94,7 @@ test('Prelive is promoted below the Twitch action', async ({ page }) => {
 test('killfeed filter shows only that game', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'PEAK', exact: true }).click();
-  const tags = await page.locator('ol li > button > span:nth-child(2)').allTextContents();
+  const tags = await page.locator('ol [data-tag]').allTextContents();
   expect(tags.length).toBeGreaterThan(0);
   expect(new Set(tags)).toEqual(new Set(['PEAK']));
 });
