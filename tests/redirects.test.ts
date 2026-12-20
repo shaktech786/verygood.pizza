@@ -12,4 +12,11 @@ describe('redirects', () => {
       destination: 'https://discord.gg/aQpsUZ5Knm',
     });
   });
+
+  it('sends /discord to the same invite as the subdomain', async () => {
+    const redirects = await nextConfig.redirects!();
+    expect(redirects.find((r) => r.source === '/discord')?.destination).toBe(
+      'https://discord.gg/aQpsUZ5Knm',
+    );
+  });
 });

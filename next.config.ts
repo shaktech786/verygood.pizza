@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/discord',
-        destination: 'https://discord.gg/MQ7zAJH6wt',
+        destination: 'https://discord.gg/aQpsUZ5Knm',
         permanent: false,
       },
       {
