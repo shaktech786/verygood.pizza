@@ -9,14 +9,14 @@ describe('redirects', () => {
     );
     expect(subdomain).toMatchObject({
       source: '/:path*',
-      destination: 'https://discord.gg/aQpsUZ5Knm',
+      destination: 'https://discord.gg/MQ7zAJH6wt',
     });
   });
 
   it('sends /discord to the same invite as the subdomain', async () => {
     const redirects = await nextConfig.redirects!();
     expect(redirects.find((r) => r.source === '/discord')?.destination).toBe(
-      'https://discord.gg/aQpsUZ5Knm',
+      'https://discord.gg/MQ7zAJH6wt',
     );
   });
 });
