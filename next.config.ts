@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
         destination: 'https://discord.gg/MQ7zAJH6wt',
         permanent: false,
       },
+      {
+        // Namecheap's URL forward served http only; https links to the subdomain timed out.
+        source: '/:path*',
+        has: [{ type: 'host', value: 'discord.verygood.pizza' }],
+        destination: 'https://discord.gg/aQpsUZ5Knm',
+        permanent: false,
+      },
     ];
   },
 };
