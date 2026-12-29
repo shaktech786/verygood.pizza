@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.verygood.pizza' }],
+        destination: 'https://verygood.pizza/:path*',
+        permanent: true,
+      },
+      {
         source: '/discord',
         destination: 'https://discord.gg/MQ7zAJH6wt',
         permanent: false,

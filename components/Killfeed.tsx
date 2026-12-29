@@ -22,7 +22,7 @@ export function Killfeed({ clips, showFilters = true }: { clips: readonly Clip[]
   const [playing, setPlaying] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   // A clip the console asked for: scrolled into view once its row has rendered.
-  const [target, setTarget] = useState<string | null>(null);
+  const [target, setTarget] = useState<{ id: string } | null>(null);
   const root = useRef<HTMLDivElement>(null);
 
   const games = (Object.keys(GAMES) as GameId[]).filter((g) => clips.some((c) => c.game === g));
@@ -57,7 +57,7 @@ export function Killfeed({ clips, showFilters = true }: { clips: readonly Clip[]
       setLimit(Math.ceil((index + 1) / PAGE) * PAGE);
       setOpen(clips[index].id);
       setPlaying(true);
-      setTarget(clips[index].id);
+      setTarget({ id: clips[index].id });
     };
     follow();
     window.addEventListener('hashchange', follow);
@@ -66,8 +66,7 @@ export function Killfeed({ clips, showFilters = true }: { clips: readonly Clip[]
 
   useEffect(() => {
     if (!target) return;
-    document.getElementById(`clip-row-${target}`)?.scrollIntoView({ block: 'start' });
-    setTarget(null);
+    document.getElementById(`clip-row-${target.id}`)?.scrollIntoView({ block: 'start' });
   }, [target]);
 
   return (

@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Saira_Stencil_One, Share_Tech_Mono } from 'next/font/google';
+import { Share_Tech_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/seo';
 import './globals.css';
 
-const stencil = Saira_Stencil_One({ weight: '400', subsets: ['latin'], variable: '--font-stencil', display: 'swap' });
+// Google folded Saira Stencil One into a differently drawn variable font, so the original is kept here.
+const stencil = localFont({ src: './fonts/saira-stencil-one-latin.woff2', weight: '400', variable: '--font-stencil', display: 'swap' });
 const mono = Share_Tech_Mono({ weight: '400', subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 const title = 'Very Good Pizza: Shak’s gaming stream, live on Twitch';

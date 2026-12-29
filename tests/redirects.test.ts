@@ -13,6 +13,12 @@ describe('redirects', () => {
     });
   });
 
+  it('sends www to the same path on the apex domain for good', async () => {
+    const redirects = await nextConfig.redirects!();
+    const www = redirects.find((r) => r.has?.some((h) => h.type === 'host' && h.value === 'www.verygood.pizza'));
+    expect(www).toMatchObject({ source: '/:path*', destination: 'https://verygood.pizza/:path*', permanent: true });
+  });
+
   it('sends /discord to the same invite as the subdomain', async () => {
     const redirects = await nextConfig.redirects!();
     expect(redirects.find((r) => r.source === '/discord')?.destination).toBe(

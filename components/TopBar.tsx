@@ -21,9 +21,9 @@ export function TopBar({ status }: { status: ChannelStatus }) {
         </Link>
         <nav className={styles.nav} aria-label="Sections">
           {SECTIONS.map((section) => (
-            <a key={section.href} href={section.href} className={styles.navLink}>
+            <Link key={section.href} href={section.href} className={styles.navLink}>
               {section.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <ConsoleToggle status={status} />

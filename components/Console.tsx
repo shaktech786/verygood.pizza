@@ -39,6 +39,22 @@ function navigate(hash: string) {
   else window.location.hash = hash;
 }
 
+function setRootFlag(flag: string, on?: boolean) {
+  const { dataset } = document.documentElement;
+  if (on ?? !(flag in dataset)) dataset[flag] = '';
+  else delete dataset[flag];
+}
+
+function setTheme(theme: string) {
+  const { dataset } = document.documentElement;
+  if (theme === 'olive') delete dataset.theme;
+  else dataset.theme = theme;
+  writeStored(THEME_KEY, theme === 'olive' ? null : theme);
+}
+
+const reflexDelay = () => 1500 + Math.random() * 2500;
+const msSince = (start: number) => performance.now() - start;
+
 function readFound(): string[] {
   try {
     const stored: unknown = JSON.parse(readStored(FOUND_KEY) ?? '[]');
@@ -126,7 +142,6 @@ export default function Console({ status, open, onClose }: Props) {
   }, [print]);
 
   const perform = (action: ConsoleAction) => {
-    const root = document.documentElement;
     switch (action.type) {
       case 'open':
         window.open(action.url, '_blank', 'noopener,noreferrer');
@@ -145,16 +160,12 @@ export default function Console({ status, open, onClose }: Props) {
       case 'toggle':
         if (action.flag === 'netgraph') {
           setNetgraph((on) => action.on ?? !on);
-        } else if (action.on ?? !(action.flag in root.dataset)) {
-          root.dataset[action.flag] = '';
         } else {
-          delete root.dataset[action.flag];
+          setRootFlag(action.flag, action.on);
         }
         break;
       case 'theme':
-        if (action.theme === 'olive') delete root.dataset.theme;
-        else root.dataset.theme = action.theme;
-        writeStored(THEME_KEY, action.theme === 'olive' ? null : action.theme);
+        setTheme(action.theme);
         break;
       case 'goto': {
         const { section } = action;
@@ -182,7 +193,7 @@ export default function Console({ status, open, onClose }: Props) {
         break;
       case 'reflex':
         reflex.current = {
-          timer: later(1500 + Math.random() * 2500, () => {
+          timer: later(reflexDelay(), () => {
             if (reflex.current) reflex.current.goAt = performance.now();
             print([{ text: 'GO!', tone: 'accent' }]);
           }),
@@ -244,7 +255,7 @@ export default function Console({ status, open, onClose }: Props) {
       print([
         goAt === undefined
           ? { text: 'Too early. That is a false start.', tone: 'error' }
-          : { text: reflexVerdict(performance.now() - goAt), tone: 'accent' },
+          : { text: reflexVerdict(msSince(goAt)), tone: 'accent' },
         { text: 'Go again.', tone: 'dim', run: 'reflex' },
       ]);
       return;
