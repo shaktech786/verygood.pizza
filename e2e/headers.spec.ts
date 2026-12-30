@@ -121,6 +121,15 @@ for (const path of ['/no-such-page', '/games/gta6']) {
   });
 }
 
+// The image optimizer replaces the CSP with its own, so frame-ancestors has to be set there as well.
+test('optimized images cannot be framed either', async ({ request }) => {
+  const response = await request.get('/_next/image?url=%2Fshak-pixel.png&w=640&q=75');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(response.headers()['content-security-policy']).toContain('sandbox');
+  expect(response.headers()['x-content-type-options']).toBe('nosniff');
+});
+
 test('files and assets carry the headers too', async ({ page, request }) => {
   await page.goto('/');
   const chunk = await page.locator('script[src^="/_next/static/"]').first().getAttribute('src');
@@ -148,11 +157,11 @@ const REDIRECTS = [
   { path: '/anything', host: 'discord.verygood.pizza', status: 307, location: 'https://discord.gg/MQ7zAJH6wt' },
 ];
 
+// No header assertions here: `next start` drops custom headers from redirect responses, unlike Vercel's router.
 for (const { path, host, status, location } of REDIRECTS) {
   test(`${host ?? 'the site'}${path} still redirects`, async ({ request }) => {
     const response = await request.get(path, { maxRedirects: 0, headers: host ? { host } : {} });
     expect(response.status()).toBe(status);
     expect(response.headers().location).toBe(location);
-    expectSecurityHeaders(response);
   });
 }
